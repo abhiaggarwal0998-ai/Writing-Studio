@@ -1,0 +1,11 @@
+const fs = require('fs'), { execFileSync } = require('child_process');
+const dir = process.argv[2], out = process.argv[3];
+const marks = JSON.parse(fs.readFileSync(dir + '/marks.json'));
+const args = ['-y', '-loglevel', 'error', '-i', dir + '/out.mp4'];
+marks.forEach(m => args.push('-i', '/home/user/tts/vo' + m.i + '.wav'));
+let f = '';
+marks.forEach((m, k) => { const d = Math.round((m.at + 0.3) * 1000); f += `[${k + 1}:a]adelay=${d}:all=1[a${k}];`; });
+f += marks.map((m, k) => `[a${k}]`).join('') + `amix=inputs=${marks.length}:normalize=0,apad[a]`;
+args.push('-filter_complex', f, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out);
+execFileSync('ffmpeg', args, { stdio: 'inherit' });
+console.log('muxed', out);

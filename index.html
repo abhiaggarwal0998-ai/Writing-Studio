@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Writing Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Writing Studio</div><span class="tag">Concept build · Partner replies are scripted</span>
+  <div class="sp"></div>
+  <button class="btn" id="outlineBtn">Outline</button>
+  <button class="btn" id="undo" disabled>Undo</button>
+  <button class="btn" id="callsBtn">Who made what <kbd>⌘O</kbd></button>
+  <button class="btn" id="partnerBtn">My Partner <kbd>⌘P</kbd></button>
+  <button class="btn primary" id="read">Read this <kbd>⌘↵</kbd></button>
+</header>
+<div class="work">
+  <aside class="outline"><div class="outline-in"><p class="h">Outline</p><div id="ol"></div><p class="hint">What each paragraph does. Move one to try another order.</p></div></aside>
+  <div class="stage"><div class="stage-in">
+    <div class="page"><h1 class="title" id="title" contenteditable spellcheck="false"></h1><div id="paras"></div></div>
+    <div class="margin" id="margin"></div>
+    <div class="askbar"><div class="selchip" id="selchip"></div><div class="askrow"><input id="input" placeholder="Ask your Partner, or think out loud…" autocomplete="off"><kbd class="kk">⌘K</kbd><span class="think" id="busy" hidden><i></i><i></i><i></i> Reading</span><button class="btn primary" id="send">Ask</button></div></div>
+    <div class="selbar" id="selbar">
+      <button data-sel="ask">Ask</button><button data-sel="alternatives">Alternatives</button><span class="sep"></span>
+      <button data-sel="rewrite">Rewrite</button><button data-sel="expand">Expand</button><button data-sel="shorten">Shorten</button><button data-sel="remove">Remove</button><span class="sep"></span>
+      <button data-sel="protect">Protect</button>
+    </div>
+  </div></div>
+  <div id="msgs" hidden></div>
+</div>
+<aside class="drawer">
+  <div class="drawer-h"><h2>My Partner</h2><p>The intelligence you work with. All of it is yours to see and change.</p></div>
+  <div class="tabs" hidden></div>
+  <div class="tabbody" id="tabbody"></div>
+</aside>
+<aside class="drawer calls"><div class="drawer-h"><h2>Who made which call</h2><p>Kept as you work. It is a record of decisions, not a score.</p></div><div class="tabbody" id="callsbody"></div></aside>
+<div class="why-pop" id="why"></div>
+<div class="toast" id="toast"></div>
+<svg class="cursor" id="cursor" viewBox="0 0 22 22"><path d="M3 2l15 8.2-6.6 1.6L8.6 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="caption" id="caption"></div>
+<div class="card-end" id="end"><h1>Writing Studio</h1><p>You write. Your Partner reads. You decide.</p><div class="s">Shreni</div></div>
+<script>/*APP*/</script>
+<script>window.__VO=/*VO*/[];</script>
+<script>/*DEMO*/</script>
+</body>
+</html>
